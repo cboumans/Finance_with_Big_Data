@@ -38,8 +38,8 @@ reads the LSEG bars from `data/raw/USOP.csv.gz` (the same file as `data/lseg/USO
    `jupyter nbconvert --to notebook --execute --inplace Final_Group4.ipynb`).
 
 With the cache in place it runs in about one minute and downloads nothing, except the EIA, FRED and NASA GIBS files on
-the very first run. One robustness check of (a), with fixed airports, needs `data/out/daily_cloudiness.csv` from
-`pipeline/03_cloudiness.py` (see Run the pipeline). Without it the chart shows 18 of 19 specifications.
+the very first run. One robustness check of (a), with fixed airports, reads `data/out/daily_cloudiness.csv` from
+`pipeline/03_cloudiness.py`; the file is in the repository, so the check runs without the ISD download.
 
 ## Licensed data (not in the repository)
 
