@@ -39,15 +39,26 @@ reads the LSEG bars from `data/raw/USOP.csv.gz` (the same file as `data/lseg/USO
 
 With the cache in place it runs in about one minute and downloads nothing, except the EIA, FRED and NASA GIBS files on
 the very first run. One robustness check of (a), with fixed airports, reads `data/out/daily_cloudiness.csv` from
-`pipeline/03_cloudiness.py`; the file is in the repository, so the check runs without the ISD download.
+`pipeline/03_cloudiness.py`; the file is in the repository, so the check runs without the ISD download. The notebook
+does not import `pipeline/`: the hubs, the Sentinel 2 helpers and the cloud-data build (`04_build_long_sample.py`, as
+an Appendix switched off by `REBUILD_CLOUDS = False`) are copied into it, so it can be handed in on its own.
 
 ## Licensed data (not in the repository)
 
 The repository is public, so these files stay out of git. Get them from the group:
 
+* **USO minute bars:** students have no direct access to LSEG Tick History. Bocconi Library & Archives extracted
+  them for us and sent them by email on 25 November 2026 as `USOP.csv.gz`. The file is complete (3 January 2007 to
+  24 November 2026, about 20 MB) but is a gzip in several parts: some tools (Excel, the Mac's automatic unzip after a
+  download) read only the first part and stop on 27 February 2012. Keep it compressed (in Safari, untick "Open
+  'safe' files after downloading"), check that it is about 20 MB and save it as `data/lseg/USO_1min.csv.gz` (and, for
+  `Strategy_Group4.ipynb`, as `data/raw/USOP.csv.gz`). WTI futures minute bars (`CLc1`, `CLc2`) need NYMEX's
+  approval, and `.OVX` is not in Bocconi's LSEG subscription (we use FRED's `OVXCLS`).
+* **OptionMetrics:** from WRDS (IvyDB US), with Bocconi's WRDS access.
+
 | File | Source | Read by |
 |---|---|---|
-| `data/lseg/USO_1min.csv.gz` (20 MB) | One-minute bars of USO (NYSE Arca), 2007 to November 2026, LSEG Tick History | Final notebook, Replication; Strategy reads the same file as `data/raw/USOP.csv.gz` |
+| `data/lseg/USO_1min.csv.gz` (20 MB) | One-minute bars of USO (NYSE Arca), 3 Jan 2007 to 24 Nov 2026, LSEG Tick History via Bocconi Library | Final notebook, Replication; Strategy reads the same file as `data/raw/USOP.csv.gz` |
 | `data/raw/optionmetrics_uso_std_30d.csv` | Standardised 30-day USO options, OptionMetrics IvyDB (via WRDS), until December 2024 | Final notebook (c), Strategy |
 | `data/raw/optionmetrics_uso_prices.csv` | USO prices and returns, OptionMetrics IvyDB (via WRDS) | Final notebook (c), Strategy |
 
