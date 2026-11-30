@@ -34,12 +34,10 @@ history: `git checkout af75fc7 -- project/pipeline`.
 3. Put the Sentinel 2 cache in `data/cache/` (about 2.6 GB, git-ignored: get it from the group). Without it, the
    notebook downloads the images again from the public Earth Search catalogue (AWS) and the tank outlines from
    OpenStreetMap, which takes a long time.
-4. Put `data/raw/hurdat2.txt` in place (NHC best tracks, public, from https://www.nhc.noaa.gov/data/#hurdat). It is the
-   only public file the notebook does not download itself.
-5. Open `Final_Group4.ipynb` from `project/` and run all cells (or, with Jupyter installed, run
+4. Open `Final_Group4.ipynb` from `project/` and run all cells (or, with Jupyter installed, run
    `jupyter nbconvert --to notebook --execute --inplace Final_Group4.ipynb`).
 
-With the cache in place it runs in about one minute and downloads nothing, except the EIA, FRED and NASA GIBS files on
+With the cache in place it runs in about one minute and downloads nothing, except the EIA, FRED, NHC and NASA GIBS files on
 the very first run. The notebook is self-contained: it imports no local code, so it can be handed in on its own. The
 cloud data it reads (`data/out/hourly_cover_long.csv.gz`) are built by its Appendix, switched off by
 `REBUILD_CLOUDS = False`. One robustness check of (a), with fixed airports, reads `data/out/daily_cloudiness.csv`, an
@@ -74,7 +72,7 @@ project/
 ├── data/                      inputs and outputs (mostly git-ignored, see below)
 │   ├── isd-history.csv        NOAA station list
 │   ├── lseg/                  USO_1min.csv.gz: one-minute USO bars from LSEG (not in git)
-│   ├── raw/                   public downloads, hurdat2.txt and the OptionMetrics files (not in git)
+│   ├── raw/                   public downloads (EIA, FRED, NHC hurricane tracks) and the OptionMetrics files (not in git)
 │   ├── cache/                 Sentinel 2 windows and OpenStreetMap tanks (not in git)
 │   └── out/                   derived tables, e.g. hourly_cover_long.csv.gz
 └── slides/                    our deck; figures/ holds the slide figures of the final notebook
@@ -97,7 +95,7 @@ project/
   `daily_cloudiness.csv`) and `isd-history.csv`, because NOAA retired ISD in 2025.
 - **Shared privately:** the licensed files listed above.
 
-The notebooks download the EIA and FRED files themselves (about 10 MB) on the first run.
+The notebooks download the EIA, FRED and NHC files themselves (about 17 MB) on the first run.
 
 ## Setup
 
