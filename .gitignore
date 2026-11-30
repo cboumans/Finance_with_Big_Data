@@ -27,7 +27,7 @@ stocktwits_*.csv
 labs/lab5/banks_data_bocconi/
 labs/lab5/sigwatch_data/
 
-# Project: downloaded ISD files and derived tables (regenerate with the numbered scripts)
+# Project: downloads, caches and derived tables (Final_Group4.ipynb fetches or rebuilds them)
 project/data/
 # ...except the long cloud sample (1.3 MB) that Final_Group4.ipynb and early_stage_notebooks/Replication_Group4.ipynb read: NOAA retired ISD in 2025
 !project/data/
