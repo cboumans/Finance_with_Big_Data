@@ -68,6 +68,7 @@ The repository is public, so these files stay out of git. Get them from the grou
 ```
 project/
 ├── Final_Group4.ipynb         the main notebook for the presentation
+├── final_presentation/       the notebook of the talk 'Trading on clouds', cut from Final_Group4.ipynb
 ├── early_stage_notebooks/     the notebooks it was built from, and MERGE_PLAN.md
 ├── data/                      inputs and outputs (mostly git-ignored, see below)
 │   ├── isd-history.csv        NOAA station list
