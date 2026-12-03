@@ -26,11 +26,18 @@ notebook stays the complete record.
 * **Sharpened:** the cloudy window cites the paper's footnote 11 (Thursday to Tuesday); the heat-map comments say
   that 153 tests give some significant samples by chance; part (b) states the talk's numbers (1,233 images, 67 dates,
   correlation −0.20 for changes); limitations add the look-ahead in the straddle's cloudy cutoff.
+* **Release times fixed (3 December 2026):** off Wednesday (holiday weeks) EIA publishes at 11:00, not 10:30, and the
+  paper moves its price windows with the report (Section 4.2). The full notebook measured every report from 10:30, so
+  the main window missed 38 of the 261 reports of 2014–18. Part (a) now moves every window 30 minutes later for these
+  reports (`report_returns`), with a check of the release time in USO's moves (1.2) and a robustness row with
+  Wednesday reports only (Task #3). Effect in 2014–18: main-window gap −0.36 (p = 0.03; before −0.16, p = 0.25; paper
+  −0.46), widest window −0.41 (before −0.42), and the "hour-long delay" disappears. But Wednesday reports alone are
+  not significant, and the 2007–11 placebo turns positive in the half hour (+0.35, p = 0.02). The full notebook is
+  not fixed yet.
 * **Unchanged:** every code cell of parts (b) and (c) and their outputs (from the full notebook's run), apart from
-  the new payoff chart. Part (a) was
-  re-run on 3 December 2026 and gives the same outputs as the full notebook.
-* **Figures:** written to `../slides/figures/` only with `SAVE_FIGURES = True`, so a run does not overwrite the deck's
-  figures.
+  the new payoff chart; part (c) notes which of its half-hour checks the fix touches.
+* **Figures:** the updated slide figures of part (a) are in `figures/`. A run writes figures only with
+  `SAVE_FIGURES = True`, and then to `../slides/figures/`, the deck's figures.
 
 ## Run
 
