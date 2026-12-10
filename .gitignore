@@ -39,3 +39,7 @@ project/data/out/*
 !project/data/out/daily_cloudiness.csv
 !project/data/isd-history.csv
 # data/lseg/USO_1min.csv.gz (LSEG minute bars) stays local: licensed data, public repository
+
+# Project: local data caches and scratch slide figures
+project/Project_Data_Cache_Giuliano/
+project/slides/figures/tmp/
